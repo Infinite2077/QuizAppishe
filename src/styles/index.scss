@@ -1,14 +1,20 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@use "./base/clearDefault.scss" as *;
+@use "./base/colors.scss" as *;
+@use "./base/mixins.scss" as *;
+@use "./base/typography.scss" as *;
+
+@import "~bootstrap";
+$theme-colors :(
+  "primary": $primary-100,
+  "secondary": $accent-100
+);
+
 
 #root{
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-family: $font;
 }
 
 header{
@@ -19,6 +25,11 @@ header{
   padding: 1rem;
   box-shadow: 0px 5px 10px rgba(154, 40, 755, 0.5);
 }
+
+body {
+  background-color: $bg-100;
+}
+
 
 footer{
   background-color: cyan;

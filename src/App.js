@@ -2,18 +2,117 @@ import React, { Component } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import TestQestion from './components/TestQestion'
+import StartQuiz from './components/StartQuiz'
 
 export default class App extends Component {
+  constructor(props){
+    super(props)
+    this.state = {
+      isQuizStarted: false,
+      questionNumber: 0
+    }
+    this.StartQuiz = this.StartQuiz.bind(this);
+    this.nextQuestion = this.nextQuestion.bind(this)
+    this.prevQuestion = this.prevQuestion.bind(this)
+  }
+
+  StartQuiz(){
+    this.setState({isQuizStarted: true})
+  }
+
+  nextQuestion(){
+    if(this.state.questionNumber != this.quiz1.quesions.lenght)
+    this.setState({questionNumber: this.state.questionNumber + 1})
+  }
+
+  prevQuestion(){
+    if(this.state.questionNumber > 0)
+    this.setState({questionNumber: this.state.questionNumber - 1})
+  }
+
+    
+
+
+
+   quiz1 ={
+    quizName:" html quiz",
+    quizDescription:"Halal fm quiz",
+    quesions: [
+      {
+        questionsId: 1,
+        questionText: "Which tag is used for styling HALAL",
+        answers: ["h1", "style", "pochetniy", "halalniy"],
+        correctAnswer: "halalniy",
+      },
+      {
+        questionsId: 2,
+        questionText: "Який стенд був у Польнарефа",
+        answers: ["Сильвер Черриот", "Хермит перпл", "Стар Платінум", "Зе Ворлд"],
+        correctAnswer: "Сильве Черриот",
+      },
+      {
+        questionsId: 3,
+        questionText: "Який президнт любив та підтримував Страусів?",
+        answers: ["Янукович", "Порошенко", "Потужний", "Зе Ворлд"],
+        correctAnswer: "Янукович",
+      },
+      {
+        questionsId: 4,
+        questionText: "Який стенд мав Діо Брандо?",
+        answers: ["Стар Платінум", "Зе Ворлд", "Хермит перпл", "Кілер Квін"],
+        correctAnswer: "Зе Ворлд",
+      },
+      {
+        questionsId: 5,
+        questionText: "Хто був президентом України після Януковича?",
+        answers: ["Порошенко", "Зеленський", "Кучма", "Потужний"],
+        correctAnswer: "Порошенко",
+      },
+      {
+        questionsId: 6,
+        questionText: "Який тег використовується для найбільшого заголовка в HTML?",
+        answers: ["h6", "p", "h1", "title"],
+        correctAnswer: "h1",
+      },
+      {
+        questionsId: 7,
+        questionText: "Який стенд належав Джозефу Джостару?",
+        answers: ["Стар Платінум", "Хермит перпл", "СильверЧерриот", "Зе Ворлд"],
+        correctAnswer: "Хермит перпл",
+      },
+      {
+        questionsId: 8,
+        questionText: "Хто з перелічених є вигаданим варіантом?",
+        answers: ["Янукович", "Порошенко", "Потужний", "Зеленський"],
+        correctAnswer: "Потужний",
+      }
+      
+    ]
+   }
+  
+
+
   render() {
     return (
       <>
       <Header/>
       <main>
-        <TestQestion
-        questionId={1}
-        questionText="Which tag is Used to scripts HALAL"
-        answers={["h1", "style", "pochotnuy", "halaliy"]}
+        {this.state.isQuizStarted ? (
+          
+          <TestQestion
+          questionId={this.quiz1.quesions[this.state.questionNumber].questionsId}
+          questionText={this.quiz1.quesions[this.state.questionNumber].questionText}
+          answers={this.quiz1.quesions[this.state.questionNumber].answers}
+          next={this.nextQuestion}
+          prev= {this.prevQuestion}
+          />
+        ) : (
+
+        <StartQuiz name="html test"  
+        description="Halal fm test"
+        StartQuiz={this.StartQuiz}
         />
+        )}
         App
       </main>
       <Footer/>
