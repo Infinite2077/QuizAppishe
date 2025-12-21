@@ -1,5 +1,5 @@
+@use "../base/colors.scss" as colors;
 @import "~bootstrap";
-
 .question {
   display: flex;
   flex-direction: column;
@@ -18,6 +18,18 @@
         align-items: center;
         & input{
             @extend .form-check-input
+        }
+    }
+    & .btns {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    & button {
+        background-color: colors.$primary-100;
+        color: colors.$text-100;
+        &:disabled {
+            background-color: colors.$primary-300;
         }
     }
 }

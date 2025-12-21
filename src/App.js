@@ -9,11 +9,13 @@ export default class App extends Component {
     super(props)
     this.state = {
       isQuizStarted: false,
-      questionNumber: 0
+      questionNumber: 0,
+      userAnswers: []
     }
     this.StartQuiz = this.StartQuiz.bind(this);
     this.nextQuestion = this.nextQuestion.bind(this)
     this.prevQuestion = this.prevQuestion.bind(this)
+    this.stopQuiz = this.stopQuiz.bind(this)
   }
 
   StartQuiz(){
@@ -21,7 +23,7 @@ export default class App extends Component {
   }
 
   nextQuestion(){
-    if(this.state.questionNumber != this.quiz1.quesions.lenght)
+    if(this.state.questionNumber !== this.quiz1.quesions.lenght)
     this.setState({questionNumber: this.state.questionNumber + 1})
   }
 
@@ -30,6 +32,14 @@ export default class App extends Component {
     this.setState({questionNumber: this.state.questionNumber - 1})
   }
 
+
+  stopQuiz(){
+    this.setState({isQuizStarted: false})
+  }
+
+
+  
+
     
 
 
@@ -37,6 +47,7 @@ export default class App extends Component {
    quiz1 ={
     quizName:" html quiz",
     quizDescription:"Halal fm quiz",
+    time: 450,
     quesions: [
       {
         questionsId: 1,
@@ -105,6 +116,9 @@ export default class App extends Component {
           answers={this.quiz1.quesions[this.state.questionNumber].answers}
           next={this.nextQuestion}
           prev= {this.prevQuestion}
+          stop= {this.stopQuiz}
+          count={this.quiz1.quesions.length}
+          time={this.quiz1.time}
           />
         ) : (
 
