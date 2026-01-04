@@ -3,50 +3,64 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import TestQestion from './components/TestQestion'
 import StartQuiz from './components/StartQuiz'
+import QuizResults from './components/QuizResults'
 
 export default class App extends Component {
-  constructor(props){
+  constructor(props) {
     super(props)
     this.state = {
       isQuizStarted: false,
       questionNumber: 0,
-      userAnswers: []
+      userAnswers: [],
+      showResults: false
     }
     this.StartQuiz = this.StartQuiz.bind(this);
     this.nextQuestion = this.nextQuestion.bind(this)
     this.prevQuestion = this.prevQuestion.bind(this)
     this.stopQuiz = this.stopQuiz.bind(this)
+    this.tryAgain = this.tryAgain.bind(this)
   }
 
-  StartQuiz(){
-    this.setState({isQuizStarted: true})
+  StartQuiz() {
+    this.setState({ isQuizStarted: true })
   }
 
-  nextQuestion(){
-    if(this.state.questionNumber !== this.quiz1.quesions.lenght)
-    this.setState({questionNumber: this.state.questionNumber + 1})
+  nextQuestion() {
+    if (this.state.questionNumber !== this.quiz1.quesions.lenght)
+      this.setState({ questionNumber: this.state.questionNumber + 1 })
   }
 
-  prevQuestion(){
-    if(this.state.questionNumber > 0)
-    this.setState({questionNumber: this.state.questionNumber - 1})
-  }
-
-
-  stopQuiz(){
-    this.setState({isQuizStarted: false})
+  prevQuestion() {
+    if (this.state.questionNumber > 0)
+      this.setState({ questionNumber: this.state.questionNumber - 1 })
   }
 
 
-  
+  stopQuiz(answers) {
+    this.setState({ isQuizStarted: false })
+    this.setState({ userAnswers: answers })
+    this.setState({ showResults: true })
+  }
 
-    
+  tryAgain() {
+    this.setState({ showResults: false })
+    this.setState({ userAnswers: [] })
+    this.setState({ questionNumber: 0 })
+    this.setState({ isQuizStarted: false }
+
+    )
+  }
 
 
 
-   quiz1 ={
-    quizName:" html quiz",
-    quizDescription:"Halal fm quiz",
+
+
+
+
+
+  quiz1 = {
+    quizName: " html quiz",
+    quizDescription: "Halal fm quiz",
     time: 450,
     quesions: [
       {
@@ -97,39 +111,49 @@ export default class App extends Component {
         answers: ["Янукович", "Порошенко", "Потужний", "Зеленський"],
         correctAnswer: "Потужний",
       }
-      
+
     ]
-   }
-  
+  }
+
 
 
   render() {
     return (
       <>
-      <Header/>
-      <main>
-        {this.state.isQuizStarted ? (
-          
-          <TestQestion
-          questionId={this.quiz1.quesions[this.state.questionNumber].questionsId}
-          questionText={this.quiz1.quesions[this.state.questionNumber].questionText}
-          answers={this.quiz1.quesions[this.state.questionNumber].answers}
-          next={this.nextQuestion}
-          prev= {this.prevQuestion}
-          stop= {this.stopQuiz}
-          count={this.quiz1.quesions.length}
-          time={this.quiz1.time}
-          />
-        ) : (
+        <Header />
+        <main>
+          {this.state.isQuizStarted ? (
 
-        <StartQuiz name="html test"  
-        description="Halal fm test"
-        StartQuiz={this.StartQuiz}
-        />
-        )}
-        App
-      </main>
-      <Footer/>
+            <TestQestion
+              questionId={this.quiz1.quesions[this.state.questionNumber].questionsId}
+              questionText={this.quiz1.quesions[this.state.questionNumber].questionText}
+              answers={this.quiz1.quesions[this.state.questionNumber].answers}
+              next={this.nextQuestion}
+              prev={this.prevQuestion}
+              stop={this.stopQuiz}
+              count={this.quiz1.quesions.length}
+              time={this.quiz1.time}
+            />
+          ) : this.state.showResults ? (
+            <QuizResults
+              name={this.quiz1.quizName}
+              result={this.state.userAnswers.length}
+              count={this.quiz1.quesions.length}
+              tryAgain={this.tryAgain}
+              info={this.quiz1}
+              results={this.state.userAnswers}
+            />
+          ) :
+            (
+
+              <StartQuiz name="html test"
+                description="Halal fm test"
+                StartQuiz={this.StartQuiz}
+              />
+            )}
+          App
+        </main>
+        <Footer />
       </>
     )
   }
